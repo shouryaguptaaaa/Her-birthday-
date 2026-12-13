@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>January 25 — For Shashi ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --ink:#29252b;
+ --muted:#817780;
+ --rose:#b87994;
+ --pink:#f8eaf0;
+ --cream:#fffaf7;
+ --line:#f0e4ea;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:var(--cream);
+ color:var(--ink);
+ font-family:"DM Sans",sans-serif;
+}
+button{font:inherit}
+.screen{
+ display:none;
+ min-height:100svh;
+ padding:28px 20px;
+ align-items:center;
+ justify-content:center;
+}
+.screen.active{display:flex}
+.container{width:min(1050px,100%)}
+.card{
+ background:#fff;
+ border:1px solid var(--line);
+ border-radius:32px;
+ padding:clamp(28px,6vw,75px);
+ text-align:center;
+ box-shadow:0 25px 90px #5633460c;
+}
+.kicker{
+ font-size:11px;
+ letter-spacing:3px;
+ text-transform:uppercase;
+ font-weight:700;
+ color:var(--rose);
+}
+h1{
+ font:600 clamp(44px,8vw,83px)/1.05 "Playfair Display",serif;
+ letter-spacing:-1.5px;
+ margin:22px 0;
+}
+h2{
+ font:600 clamp(32px,5vw,48px)/1.15 "Playfair Display",serif;
+}
+p{
+ max-width:650px;
+ margin:0 auto 25px;
+ font-size:15px;
+ line-height:1.95;
+ color:var(--muted);
+}
+.italic{font-style:italic;color:var(--rose)}
+.btn{
+ display:inline-block;
+ border:0;
+ border-radius:100px;
+ background:var(--ink);
+ color:#fff;
+ padding:16px 30px;
+ cursor:pointer;
+ font-weight:600;
+ font-size:14px;
+ transition:.25s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #29252b22}
+.btn.soft{background:var(--pink);color:#765267;box-shadow:none}
+.hidden{display:none!important}
+.tiny{font-size:12px;color:#b3a5ad;margin-top:25px}
+.divider{
+ width:50px;height:1px;background:#ddb5c6;margin:28px auto;
+}
+.ornament{font-size:34px;color:#d3a0b6;margin-bottom:22px}
+
+/* HERO */
+.hero{
+ min-height:650px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 10% 10%,#fbeaf1,transparent 38%),
+ radial-gradient(ellipse at 90% 90%,#f1edf9,transparent 40%),
+ #fff;
+}
+.hero:before,.hero:after{
+ content:"✿";
+ position:absolute;
+ color:#e9c9d7;
+ font-size:70px;
+ opacity:.5;
+}
+.hero:before{top:35px;left:40px}
+.hero:after{bottom:35px;right:40px}
+.hero h1 em{color:var(--rose);font-weight:500}
+.hero p{font-size:16px}
+
+/* COUNTDOWN */
+.countdown{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:35px auto;
+}
+.timebox{
+ width:100px;
+ padding:17px 10px;
+ background:#fff8fb;
+ border:1px solid var(--line);
+ border-radius:17px;
+}
+.timebox strong{
+ display:block;
+ font:600 31px "Playfair Display",serif;
+ color:var(--rose);
+}
+.timebox span{
+ display:block;
+ font-size:10px;
+ color:var(--muted);
+ letter-spacing:1px;
+ text-transform:uppercase;
+ margin-top:5px;
+}
+
+/* CAKE */
+.cake-stage{
+ height:360px;
+ display:flex;
+ align-items:flex-end;
+ justify-content:center;
+ margin:10px auto 20px;
+}
+.cake{
+ position:relative;
+ width:300px;
+ height:220px;
+ transition:.8s;
+}
+.plate{
+ position:absolute;
+ bottom:0;
+ left:-35px;
+ width:370px;
+ height:24px;
+ border-radius:50%;
+ background:linear-gradient(#faf8fa,#dcd5df);
+ box-shadow:0 10px 18px #0001;
+}
+.tier{
+ position:absolute;
+ left:0;
+ width:300px;
+ border-radius:20px 20px 23px 23px;
+}
+.bottom{
+ height:95px;
+ bottom:16px;
+ background:linear-gradient(90deg,#d98eae,#f4cadb 50%,#d98eae);
+}
+.top{
+ height:76px;
+ bottom:96px;
+ border-radius:24px 24px 16px 16px;
+ background:linear-gradient(90deg,#f1cfde,#fff5f8 50%,#efc8d8);
+}
+.cream{
+ position:absolute;
+ bottom:140px;
+ width:300px;
+ height:29px;
+ border-radius:50%;
+ background:#fffafd;
+ box-shadow:0 4px #e8bacd;
+}
+.drip{
+ position:absolute;
+ bottom:112px;
+ width:19px;
+ height:36px;
+ background:#fffafd;
+ border-radius:0 0 12px 12px;
+}
+.d1{left:40px}.d2{left:140px;height:26px}.d3{right:43px;height:31px}
+.berries{
+ position:absolute;
+ bottom:164px;
+ left:50%;
+ transform:translateX(-50%);
+ width:17px;height:17px;
+ border-radius:70%;
+ background:#c74e78;
+ box-shadow:19px 4px #c74e78,-19px 4px #c74e78;
+}
+.candle{
+ position:absolute;
+ z-index:2;
+ bottom:165px;
+ left:50%;
+ transform:translateX(-50%);
+ height:51px;width:13px;
+ border-radius:5px;
+ background:repeating-linear-gradient(135deg,#fff 0 6px,#caa6dc 6px 12px);
+}
+.flame{
+ position:absolute;
+ top:-22px;left:50%;
+ transform:translateX(-50%);
+ height:22px;width:16px;
+ border-radius:50% 50% 45% 45%;
+ background:radial-gradient(ellipse at 50% 70%,#fff7b7 0 20%,#ffb64a 50%,#ff805c 80%);
+ filter:drop-shadow(0 0 10px #ffb64a);
+ animation:flicker .65s infinite alternate;
+}
+@keyframes flicker{
+ to{transform:translateX(-50%) rotate(8deg) scale(.85)}
+}
+.cake.cut{transform:translateY(9px) rotate(-2deg)}
+.cake.cut .flame{display:none}
+.cake.cut .top{transform:translateY(12px) rotate(3deg)}
+
+/* PHOTO GALLERY */
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:23px;
+ margin:40px auto;
+}
+.photo{
+ margin:0;
+ padding:11px;
+ border:1px solid var(--line);
+ border-radius:23px;
+ background:#fff;
+ box-shadow:0 15px 40px #5131430c;
+ transition:.3s;
+}
+.photo:hover{transform:translateY(-6px)}
+.photo img{
+ width:100%;
+ height:430px;
+ display:block;
+ object-fit:cover;
+ object-position:center;
+ border-radius:15px;
+ cursor:zoom-in;
+}
+.photo figcaption{
+ padding:15px 5px 6px;
+ font:italic 17px "Playfair Display",serif;
+ color:#98768a;
+}
+
+/* LETTER */
+.letter{
+ max-width:720px;
+ margin:35px auto;
+ padding:clamp(28px,5vw,55px);
+ background:#fff9fc;
+ border:1px solid var(--line);
+ border-radius:25px;
+ text-align:left;
+}
+.letter h2{text-align:center}
+.letter p{margin-bottom:17px}
+.signature{
+ text-align:right!important;
+ color:var(--rose)!important;
+ font:italic 22px "Playfair Display",serif!important;
+}
+.heart{
+ font-size:75px;
+ color:#d38daa;
+ animation:pulse 1.5s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.13)}}
+
+/* NAV */
+.topnav{
+ position:fixed;
+ top:12px;
+ left:50%;
+ transform:translateX(-50%);
+ z-index:5;
+ padding:10px 19px;
+ border-radius:100px;
+ background:#ffffffdc;
+ backdrop-filter:blur(14px);
+ border:1px solid #eee2e9;
+ font-size:11px;
+ letter-spacing:1px;
+ color:#98768a;
+}
+#viewer{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#211a20ed;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+#viewer.open{display:flex}
+#viewer img{
+ max-width:92vw;
+ max-height:86vh;
+ object-fit:contain;
+ border-radius:12px;
+}
+#viewer button{
+ position:absolute;
+ top:20px;right:20px;
+ width:45px;height:45px;
+ border-radius:50%;
+ border:1px solid #ffffff55;
+ background:#ffffff22;
+ color:#fff;
+ font-size:24px;
+}
+
+@media(max-width:650px){
+ .screen{padding:13px}
+ .hero{min-height:580px}
+ .hero:before{font-size:40px}
+ .hero:after{font-size:40px}
+ .gallery{gap:12px}
+ .photo img{height:260px}
+ .timebox{width:74px;padding:13px 5px}
+ .timebox strong{font-size:25px}
+ .cake-stage{transform:scale(.82);margin:-8px auto -20px}
+}
+@media(max-width:390px){
+ .gallery{grid-template-columns:1fr;max-width:340px}
+ .photo img{height:390px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topnav">A LITTLE BIRTHDAY SURPRISE ♡</div>
+
+<!-- PAGE 1 -->
+<section class="screen active" id="welcome">
+ <main class="container card hero">
+  <div class="ornament">✧ ♡ ✧</div>
+  <div class="kicker">January 25 · A special day</div>
+  <h1>For you,<br><em>Shashi.</em></h1>
+  <div class="divider"></div>
+  <p>
+   Some people have a way of making ordinary
+   moments a little more memorable.
+   This little website is my way of adding
+   something special to your day.
+  </p>
+  <button class="btn" onclick="show('countdownPage')">
+   Open your surprise →
+  </button>
+  <div class="tiny">A small surprise, made with care ♡</div>
+ </main>
+</section>
+
+<!-- PAGE 2 -->
+<section class="screen" id="countdownPage">
+ <main class="container card">
+  <div class="kicker">The day is getting closer</div>
+  <h1>25 January ✨</h1>
+  <p>A little countdown to your special day.</p>
+
+  <div class="countdown">
+   <div class="timebox"><strong id="days">00</strong><span>Days</span></div>
+   <div class="timebox"><strong id="hours">00</strong><span>Hours</span></div>
+   <div class="timebox"><strong id="minutes">00</strong><span>Minutes</span></div>
+   <div class="timebox"><strong id="seconds">00</strong><span>Seconds</span></div>
+  </div>
+
+  <div class="divider"></div>
+  <p>Until then, here's a little something waiting for you.</p>
+  <button class="btn" onclick="show('cakePage')">Continue to the surprise →</button>
+ </main>
+</section>
+
+<!-- PAGE 3 -->
+<section class="screen" id="cakePage">
+ <main class="container card">
+  <div class="kicker">A birthday tradition</div>
+  <h1>Make a wish.</h1>
+  <p>Take a moment, close your eyes, and think of something you really wish for.</p>
+
+  <div class="cake-stage">
+   <div class="cake" id="cake">
+    <div class="plate"></div>
+    <div class="tier bottom"></div>
+    <div class="tier top"></div>
+    <div class="cream"></div>
+    <div class="drip d1"></div>
+    <div class="drip d2"></div>
+    <div class="drip d3"></div>
+    <div class="berries"></div>
+    <div class="candle"><div class="flame"></div></div>
+   </div>
+  </div>
+
+  <button class="btn" id="cutBtn" onclick="cutCake()">Cut the cake 🎂</button>
+  <button class="btn hidden" id="nextBtn" onclick="show('galleryPage')">See your photos →</button>
+  <div class="tiny" id="wishText">A little wish can mean a lot. ♡</div>
+ </main>
+</section>
+
+<!-- PAGE 4 -->
+<section class="screen" id="galleryPage">
+ <main class="container card">
+  <div class="kicker">A few little memories</div>
+  <h1>Just your moments ♡</h1>
+  <p>Four pictures, a few lovely frames, and a little space dedicated to your birthday.</p>
+
+  <div class="gallery">
+   <figure class="photo">
+    <img src="1.jpg" alt="Shashi photo one" onclick="zoom(this.src)">
+    <figcaption>A lovely little moment.</figcaption>
+   </figure>
+   <figure class="photo">
+    <img src="2.jpg" alt="Shashi photo two" onclick="zoom(this.src)">
+    <figcaption>That beautiful smile.</figcaption>
+   </figure>
+   <figure class="photo">
+    <img src="3.jpg" alt="Shashi photo three" onclick="zoom(this.src)">
+    <figcaption>Simply a lovely frame.</figcaption>
+   </figure>
+   <figure class="photo">
+    <img src="4.jpg" alt="Shashi photo four" onclick="zoom(this.src)">
+    <figcaption>One to remember.</figcaption>
+   </figure>
+  </div>
+
+  <button class="btn" onclick="show('letterPage')">A little birthday note →</button>
+ </main>
+</section>
+
+<!-- PAGE 5 -->
+<section class="screen" id="letterPage">
+ <main class="container card">
+  <div class="ornament">♡</div>
+  <div class="kicker">A note from the heart</div>
+  <h1>Happy Birthday!</h1>
+
+  <div class="letter">
+   <h2>Dear Shashi,</h2>
+
+   <p>
+    First of all, a very happy birthday to you!
+    I hope your day is filled with genuine smiles,
+    your favourite people, lovely surprises,
+    and all the little things that make you happy.
+   </p>
+
+   <p>
+    May this new year bring you beautiful experiences,
+    new opportunities, confidence to follow your dreams,
+    and the courage to try everything you've always wanted.
+   </p>
+
+   <p>
+    Keep smiling, keep growing, and never lose
+    that special way of being yourself.
+    I hope life gives you countless reasons
+    to feel proud and happy.
+   </p>
+
+   <p>
+    I made this little surprise hoping it would
+    make you smile. I hope it did.
+    Have a wonderful birthday and an even
+    more wonderful year ahead!
+   </p>
+
+   <p class="signature">With lots of good wishes ♡</p>
+  </div>
+
+  <button class="btn" onclick="show('finalPage')">One last thing ✨</button>
+ </main>
+</section>
+
+<!-- PAGE 6 -->
+<section class="screen" id="finalPage">
+ <main class="container card">
+  <div class="heart">♡</div>
+  <div class="kicker">A final little wish</div>
+  <h1>Keep shining,<br><span class="italic">Shashi.</span></h1>
+  <div class="divider"></div>
+  <p>
+   May your days be lighter, your dreams bigger,
+   your laughter louder, and your memories
+   more beautiful with every passing year.
+  </p>
+  <h2 style="color:#b87994">Happy Birthday! 🎀</h2>
+  <button class="btn soft" onclick="show('welcome')">Experience it again ↺</button>
+  <div class="tiny">Made with care, just for you.</div>
+ </main>
+</section>
+
+<div id="viewer" onclick="closeZoom()">
+ <button onclick="closeZoom()" aria-label="Close">×</button>
+ <img id="largePhoto" alt="Photo enlarged">
+</div>
+
+<script>
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function cutCake(){
+ document.getElementById('cake').classList.add('cut');
+ document.getElementById('cutBtn').classList.add('hidden');
+ document.getElementById('nextBtn').classList.remove('hidden');
+ document.getElementById('wishText').textContent=
+ 'May all the good things find their way to you. ♡';
+}
+
+function zoom(src){
+ document.getElementById('largePhoto').src=src;
+ document.getElementById('viewer').classList.add('open');
+}
+function closeZoom(){
+ document.getElementById('viewer').classList.remove('open');
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeZoom();
+});
+
+function updateCountdown(){
+ const target=new Date('2027-01-25T00:00:00+05:30').getTime();
+ const now=Date.now();
+ let diff=target-now;
+ if(diff<=0){
+  document.getElementById('days').textContent='00';
+  document.getElementById('hours').textContent='00';
+  document.getElementById('minutes').textContent='00';
+  document.getElementById('seconds').textContent='00';
+  return;
+ }
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor((diff%86400000)/3600000);
+ const m=Math.floor((diff%3600000)/60000);
+ const s=Math.floor((diff%60000)/1000);
+ document.getElementById('days').textContent=String(d).padStart(2,'0');
+ document.getElementById('hours').textContent=String(h).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
